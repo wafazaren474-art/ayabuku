@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pustaka Serambi — Toko Buku &amp; Literasi Sejarah Aceh</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- JSZip untuk Generate Folder ZIP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <!-- Font Awesome untuk Ikon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            aceh: {
+              dark: '#4c3568',
+              primary: '#8063A6',
+              gold: '#B69ACF',
+              cream: '#F5F0FA'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#F8F5FC] text-slate-800 antialiased">
+
+  <!-- NAVBAR -->
+  <nav class="sticky top-0 z-40 bg-purple-160 backdrop-blur-md border-b border-purple-400 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-purple-800 text-slate-200 flex items-center justify-center font-serif font-bold text-xl">
+            P
+          </div>
+          <div>
+            <span class="font-serif font-bold text-xl text-aceh-dark tracking-tight">Alya Syakira</span>
+            <span class="hidden sm:inline-block text-xs bg-purple-200 text-purple-700 px-2 py-0.5 rounded-full ml-1 font-medium">ALL CATEGORYS</span>
+          </div>
+        </a>
+
+        <!-- Menu Navigasi -->
+        <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600">
+          <a href="#beranda" class="hover:text-aceh-primary transition text-purple-80">Beranda</a>
+          <a href="#katalog" class="hover:text-aceh-primary transition">Katalog Buku</a>
+          <a href="#sejarah-aceh" class="hover:text-aceh-primary transition text-purple-500 font-semibold">Koleksi Sejarah Aceh</a>
+          <a href="#kontak" class="hover:text-aceh-primary transition">Kontak</a>
+        </div>
+
+        <!-- Tombol Keranjang -->
+          <button onclick="toggleCart()" class="relative inline-flex items-center gap-2 bg-purple-800 hover:bg-aceh-primary text-white px-4 py-2 rounded-full text-sm font-medium transition shadow-sm">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="hidden sm:inline">Keranjang</span>
+            <span id="cart-badge" class="bg-aceh-gold text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="beranda" class="relative bg-gradient-to-br from-emerald-950 via-aceh-dark to-emerald-900 text-white py-16 lg:py-24 overflow-hidden">
+    <img src="lib.png" alt="cozy purple library aca punya" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-luminosity pointer-events-none">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <span class="inline-block bg-violet-500/20 border border-violet-400/30 text-white text-xs font-semibold px-3 py-1 rounded-full mb-4">
+            <i class="fa-solid fa-book-open mr-1"></i> Pusat Literasi &amp; Khazanah Sejarah
+          </span>
+          <h1 class="font-serif text-4xl sm:text-5xl font-bold leading-tight mb-4">
+            Aca <span class="text-purple-600">Library</span>
+          </h1>
+          <h2 class="font-semibold leading-tight mb-4" >Selamat datang di <span style="color: #cb93ec; font-family:serif; font-size:1.35rem;">ACA Library</span>, ruang baca digital untuk kamu yang suka menjelajah lewat kata
+          </h2>
+          <p class="text-slate-300 text-base sm:text-lg mb-8 max-w-xl leading-relaxed">
+            Temukan ribuan bacaan berkualitas mulai dari manuskrip sejarah, fiksi, remaja, hingga berbagai kategori lainnya, kami hadir untuk menemani perjalanan literasimu. Jelajahi, baca, dan temukan inspirasimu.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#katalog" class="bg-aceh-gold hover:bg-purple-500 text-white font-semibold px-6 py-3 rounded-xl shadow-lg transition">
+              Jelajahi Katalog
+            </a>
+            <button onclick="filterCategory('Sejarah Aceh'); document.getElementById('katalog').scrollIntoView();" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-medium px-6 py-3 rounded-xl transition">
+              Lihat Buku Sejarah Aceh
+            </button>
+          </div>
+        </div>
+
+        <!-- Highlight Card -->
+        <div class="hidden lg:flex justify-end">
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 p-6 rounded-2xl max-w-md shadow-2xl">
+            <div class="flex items-center gap-4 mb-4">
+              <img src="Laut Bercerita.jpg"auto=format&amp;fit=crop&amp;w=400&amp;q=80 alt="Koleksi Buku Sejarah" onerror="this.src='https://placehold.co/200x300/064e3b/fbbf24?text=Sejarah+Aceh'" class="w-20 h-28 object-cover rounded-lg shadow-md border border-white/20 shrink-0">
+              <div>
+                <span class="text-xs uppercase tracking-wider text-purple-300 font-bold">The Most BestSeller</span>
+                <h3 class="font-serif text-xl font-semibold mt-0.2">Laut Bercerita</h3>
+                <p class="text-xs text-slate-300 mt-1">Laut Bercerita adalah bacaan penting dan menyayat hati tentang keberanian, kehilangan, dan ingatan sejarah. Novel ini sangat cocok untuk pembaca yang menyukai fiksi sejarah bernuansa emosional dan reflektif.</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-4 border-t border-white/15 text-center">
+              <div>
+                <p class="text-xl font-bold text-purple-400">120+</p>
+                <p class="text-xs text-violet-200">Judul Sejarah</p>
+              </div>
+              <div>
+                <p class="text-xl font-bold text-purple-400">100%</p>
+                <p class="text-xs text-violet-200">Buku Original</p>
+              </div>
+              <div>
+                <p class="text-xl font-bold text-purple-400">24 Jam</p>
+                <p class="text-xs text-violet-200">Kirim Seluruh RI</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATALOG & FILTER KATEGORI -->
+  <section id="katalog" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <h2 class="font-serif text-3xl font-bold text-slate-900">Katalog Buku Tersedia</h2>
+        <p class="text-slate-600 mt-1">Klik cover buku untuk detail sinopsis, atau filter berdasarkan kategori.</p>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="relative w-full md:w-80">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+        <input type="text" id="search-input" oninput="renderBooks()" placeholder="Cari judul buku atau penulis..." class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-aceh-primary focus:border-transparent shadow-sm">
+      </div>
+    </div>
+
+    <!-- Filter Kategori Pills -->
+    <div id="category-buttons" class="flex flex-wrap gap-2 mb-8"></div>
+
+    <!-- Grid Buku -->
+    <div id="book-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </section>
+
+  <!-- BANNER KHUSUS SEJARAH ACEH -->
+  <section id="sejarah-aceh" class="bg-purple-50 border-y border-purple-200/80 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-purple-100 rounded-2xl p-6 sm:p-10 shadow-sm border border-purple-800 flex flex-col lg:flex-row items-center justify-between gap-8">
+        <div class="flex flex-col sm:flex-row items-center gap-6 max-w-3xl">
+          <img src="FXbuku_ Kerajaan Aceh.jpg"auto=format&amp;fit=crop&amp;w=500&amp;q=80 alt="Arsip Sejarah Aceh" onerror="this.src='https://placehold.co/300x300/78350f/fef3c7?text=Arsip+Aceh'" class="w-full sm:w-20 h-30 object-cover rounded-xl shadow-md shrink-0">
+          <div>
+            <div class="inline-flex items-center gap-2 text-purple-700 font-semibold text-xs uppercase tracking-wider mb-2">
+              <i class="fa-solid fa-star"></i> Kurasi Khusus Pustaka Serambi
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mb-3">
+              Mencari Referensi Sejarah &amp; Budaya Aceh?
+            </h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Kami menyediakan buku-buku langka dan referensi akademik seputar Sultan Iskandar Muda, Laksamana Malahayati, Perang Aceh, hingga catatan Snouck Hurgronje dan hikayat klasik.
+            </p>
+          </div>
+        </div>
+        <button onclick="filterCategory('Sejarah Aceh'); document.getElementById('katalog').scrollIntoView();" class="shrink-0 bg-purple-800 hover:bg-purple-800 text-white font-semibold px-6 py-3.5 rounded-xl transition shadow">
+          Tampilkan Semua Sejarah Aceh <i class="fa-solid fa-arrow-right ml-2"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK & INFORMASI TOKO -->
+  <section id="kontak" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12">
+      <!-- Info Kontak -->
+      <div>
+        <h2 class="font-serif text-3xl font-bold text-slate-900 mb-3">Call Aca</h2>
+        <p class="text-slate-600 mb-8">
+          Aca selalu on time kapan pun kamu butuh, jangan sungkan yaww.
+        </p>
+
+        <div class="space-y-5">
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-purple-100 text-aceh-dark flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-location-dot text-lg"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold text-slate-900">Alamat Pujaan hati</h4>
+              <p class="text-sm text-slate-600">Jl. Jalanin aja dulu, kalo kesasar minta tolong timsar</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-purple-100 text-aceh-dark flex items-center justify-center shrink-0">
+              <i class="fa-brands fa-whatsapp text-xl"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold text-slate-900">WhatsApp</h4>
+              <p class="text-sm text-slate-600">+62 852 6057 5511</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-purple-100 text-aceh-dark flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-envelope text-lg"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold text-slate-900">Email</h4>
+              <p class="text-sm text-slate-600">shahirlyaaa@gmail.com</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Kontak -->
+      <div class="bg-purple-100 p-6 sm:p-8 rounded-2xl border border-purple-900 shadow-sm">
+        <h3 class="font-bold text-lg text-slate-900 mb-4">Chat Kalo Kangen</h3>
+        <form onsubmit="submitContact(event)" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Nama sayangku</label>
+            <input type="text" id="contact-name" required="" placeholder="Contoh: misal sayang, misalll" class="w-full px-4 py-2.5 border border-purple-300 rounded-xl text-sm focus:ring-2 focus:ring-aceh-primary focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Chat Kesini sayang</label>
+            <input type="tel" id="contact-wa" required="" placeholder="0812xxxxxxxx" class="w-full px-4 py-2.5 border border-purple-300 rounded-xl text-sm focus:ring-2 focus:ring-aceh-primary focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Tempat Cari Hati</label>
+            <textarea id="contact-msg" rows="3" required="" placeholder="Tuliskan keluh kesah sayangku..." class="w-full px-4 py-2.5 border border-purple-300 rounded-xl text-sm focus:ring-2 focus:ring-aceh-primary focus:outline-none"></textarea>
+          </div>
+          <button type="submit" class="w-full bg-aceh-dark hover:bg-aceh-primary text-white font-semibold py-3 rounded-xl transition">
+            <i class="fa-solid fa-paper-plane mr-2"></i> Pesawat Terbang Meluncur Langsung kehati ku...
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-purple-950 text-slate-400 py-8 text-center text-sm">
+    <div class="max-w-7xl mx-auto px-4 space-y-3">
+      <p class="font-serif text-slate-300 text-lg font-semibold">Aca Library</p>
+      <p>© 2026 Pustaka Serambi Buku &amp; Literasi Aceh. Semua Hak Dilindungi.</p>
+     
+    </div>
+  </footer>
+
+  <!-- MODAL DETAIL BUKU -->
+  <div id="book-modal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4 backdrop-blur-xs">
+    <div class="bg-purple-800 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl grid md:grid-cols-5 relative">
+      <button onclick="closeBookModal()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center z-10 transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="md:col-span-2 bg-slate-100 h-64 md:h-auto">
+        <img id="modal-cover" src="" alt="Cover Buku" class="w-full h-full object-cover">
+      </div>
+      <div class="md:col-span-3 p-6 flex flex-col justify-between">
+        <div>
+          <span id="modal-category" class="inline-block text-xs font-semibold bg-emerald-100 text-aceh-dark px-2.5 py-1 rounded-full mb-2"></span>
+          <h3 id="modal-title" class="font-serif text-2xl font-bold text-slate-900 leading-snug mb-1"></h3>
+          <p id="modal-author" class="text-sm text-slate-500 mb-4"></p>
+          <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed mb-4"></p>
+          <div class="flex gap-4 text-xs text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-200 mb-4">
+            <span><i class="fa-solid fa-book mr-1 text-aceh-primary"></i> <strong id="modal-pages"></strong> Halaman</span>
+            <span><i class="fa-solid fa-calendar mr-1 text-aceh-primary"></i> Terbit <strong id="modal-year"></strong></span>
+          </div>
+        </div>
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
+          <span id="modal-price" class="text-xl font-bold text-aceh-dark"></span>
+          <button id="modal-add-btn" class="bg-aceh-dark hover:bg-aceh-primary text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition flex items-center gap-2">
+            <i class="fa-solid fa-cart-plus"></i> Tambah ke Keranjang
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI CHECKOUT (PENGGANTI ALERT) -->
+  <div id="checkout-modal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="w-12 h-12 rounded-full bg-emerald-100 text-aceh-dark flex items-center justify-center text-2xl mb-4 mx-auto">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h3 class="font-serif text-xl font-bold text-center text-slate-900 mb-2">Yeayyy jadi punya kamu nih,,</h3>
+      <p class="text-xs text-center text-slate-500 mb-4">Berikut ringkasannyaaa:</p>
+      <div id="checkout-summary" class="bg-slate-50 rounded-xl p-4 border border-slate-200 text-sm space-y-2 mb-4 max-h-48 overflow-y-auto"></div>
+      <div class="flex justify-between items-center font-bold text-base text-aceh-dark border-t border-slate-200 pt-3 mb-5">
+        <span>Total Bayar</span>
+        <span id="checkout-total-text"></span>
+      </div>
+      <button onclick="closeCheckoutModal()" class="w-full bg-aceh-dark hover:bg-aceh-primary text-white font-semibold py-3 rounded-xl transition">
+        Selesai, Ayokk liat liat yang lain :)
+      </button>
+    </div>
+  </div>
+
+  <!-- DRAWER SIMULASI KERANJANG BELANJA -->
+  <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/50 z-50 hidden backdrop-blur-xs transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-aceh-dark text-white">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <h3 class="font-bold text-lg">Hati Mu Nihh</h3>
+      </div>
+      <button onclick="toggleCart()" class="w-8 h-8 rounded-full hover:bg-white/20 flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+    <div class="p-5 border-t border-slate-200 bg-slate-50">
+      <div class="flex justify-between items-center mb-4">
+        <span class="text-slate-600 font-medium">Total Pembayaran</span>
+        <span id="cart-total" class="text-xl font-bold text-aceh-dark">Rp 0</span>
+      </div>
+      <button onclick="checkoutSimulation()" class="w-full bg-purple-400 hover:bg-purple-900 text-white font-bold py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+        <i class="fa-brands fa-whatsapp text-lg"></i> Bayar dan Dia jadi Milik kamu
+      </button>
+    </div>
+  </aside>
+
+  <!-- TOAST NOTIFIKASI -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl text-sm font-medium transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2.5">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toast-text">Yeayy Pujaan Hati Jadi Milik Mu,,,</span>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // Data Katalog Buku (Lengkap dengan Gambar Cover)
+    const books = [
+      {
+        id: 1,
+        title: "Kerajaan Aceh: Zaman Sultan Iskandar Muda",
+        author: "Denys Lombard",
+        category: "Sejarah Aceh",
+        price: 135000,
+        badge: "Terlaris",
+        pages: 412,
+        year: "2021",
+        cover: "Kerajaan Aceh by Denys Lombard.jpg",
+        desc: "Kajian klasik mendalam mengenai kejayaan Kesultanan Aceh Darussalam pada abad ke-17 di bawah kepemimpinan Sultan Iskandar Muda, mencakup politik, maritim, dan tata kota."
+      },
+      {
+        id: 2,
+        title: "Aceh: Rakyat dan Adat Istiadatnya (De Atjèhers)",
+        author: "C. Snouck Hurgronje",
+        category: "Sejarah Aceh",
+        price: 165000,
+        badge: "Klasik",
+        pages: 560,
+        year: "2020",
+        cover: "Islam & Sosialisme.jpg",
+        desc: "Catatan etnografi dan struktur sosial masyarakat Aceh akhir abad ke-19 yang membahas hukum adat, peran ulama, kesusastraan, dan kehidupan sehari-hari."
+      },
+      {
+        id: 3,
+        title: "Laksamana Malahayati: Panglima Laut Perempuan",
+        author: "Solichin Salam",
+        category: "Sejarah Aceh",
+        price: 89000,
+        badge: "Rekomendasi",
+        pages: 224,
+        year: "2022",
+        cover: "Laksamana Keumalahayati.jpg",
+        desc: "Kisah kepahlawanan Keumalahayati yang memimpin armada Inong Balee menjaga Selat Malaka serta diplomasinya dengan armada dagang Eropa."
+      },
+      {
+        id: 4,
+        title: "Perang Kolonial Belanda di Aceh",
+        author: "Pusat Dokumentasi Aceh",
+        category: "Sejarah Aceh",
+        price: 120000,
+        badge: "Arsip",
+        pages: 340,
+        year: "2019",
+        cover: "Atjeh_ Het verhaal van de bloedigste strijd uit de Nede….jpg",
+        desc: "Rekaman sejarah perlawanan rakyat dan para ulama Aceh menghadapi ekspedisi militer kolonial Belanda sejak 1873 hingga awal abad ke-20."
+      },
+      {
+        id: 5,
+        title: "Laut Bercerita",
+        author: "Leila S. Chudori",
+        category: "Fiksi & Sastra",
+        price: 115000,
+        badge: "Best Seller",
+        pages: 379,
+        year: "2017",
+        cover: "Laut Bercerita.jpg",
+        desc: "Novel fiksi sejarah yang menyentuh tentang persahabatan, idealisme mahasiswa, dan keluarga yang menanti kepulangan orang-orang terkasih."
+      },
+      {
+        id: 6,
+        title: "Filosofi Teras",
+        author: "Henry Manampiring",
+        category: "Pengembangan Diri",
+        price: 98000,
+        badge: "Populer",
+        pages: 346,
+        year: "2018",
+        cover: "Filosofi Teras by Henry Manampiring.jpg",
+        desc: "Pengantar praktis filsafat Stoisisme Yunani-Romawi kuno yang relevan untuk melatih ketenangan mental di tengah tekanan hidup modern."
+      },
+      {
+        id: 7,
+        title: "Bumi Manusia",
+        author: "Pramoedya Ananta Toer",
+        category: "Fiksi & Sastra",
+        price: 145000,
+        badge: "Klasik",
+        pages: 535,
+        year: "2005",
+        cover: "bum.jpg",
+        desc: "Roman pertama dari Tetralogi Buru yang mengisahkan pergulatan Minke di masa kebangkitan nasional awal abad ke-20."
+      },
+      {
+        id: 8,
+        title: "Sejarah Peradaban Islam di Nusantara",
+        author: "Prof. Azyumardi Azra",
+        category: "Agama & Budaya",
+        price: 128000,
+        badge: "Baru",
+        pages: 390,
+        year: "2021",
+        cover: "1044483338561079227.jpg",
+        desc: "Analisis komprehensif jaringan ulama Timur Tengah dan Kepulauan Nusantara, mulai dari Samudera Pasai, Aceh, hingga berbagai kesultanan lainnya."
+      },
+      {
+        id: 9,
+        title: "3726 mdpl",
+        author: "Nurwina sari",
+        category: "fiksi & sastra",
+        price: 104000,
+        badge: "Best Seller",
+        pages: 280,
+        year: "2024",
+        cover: "3726 mdpl.jpg",
+        desc: "3726 MDPL adalah novel romansa karya Nurwina Sari yang terinspirasi dari ketinggian puncak Gunung Rinjani (3.726 meter di atas permukaan laut) dan berawal dari cerita Alternative Universe (AU) populer di media sosial."
+      },
+      {
+        id: 10,
+        title: "Tulus Untuk Orang Yang Salah",
+        author: "Boy candra",
+        category: "fiksi & sastra",
+        price: 77000,
+        badge: "Best Seller",
+        pages: 144,
+        year: "2022",
+        cover: "1096908052969035446.jpg",
+        desc: "Buku setebal 144 halaman ini mengangkat kisah hubungan satu sisi, ketulusan yang tidak terbalas, patah hati, hingga proses merelakan dan menyembuhkan diri sendiri. Gaya penulisannya berupa prosa dan refleksi emosional dengan bahasa yang sederhana dan relatable."
+      },
+      {
+        id: 11,
+        title: "7 Prajurit Bapak",
+        author: "Wulan Nuramalia",
+        category: "Fiksi & Sastra",
+        price: 135000,
+        badge: "Terlaris",
+        pages: 440,
+        year: "2022",
+        cover: "7 prajurit bapak.jpg",
+        desc: "7 Prajurit Bapak karya Wulan Nuramalia (terbit 2022 lewat penerbit Mediakita) mengisahkan kehidupan tujuh anak laki-laki dari seorang pensiunan tentara bernama Pak Cahyo yang memilih jalan hidup masing-masing, alih-alih meneruskan tradisi keluarga menjadi tentara."
+      },
+      {
+      id: 11,
+        title: "Seperti Hujn yang Jatuh ke Bumi",
+        author: "Boy Candra",
+        category: "Fiksi & Sastra",
+        price: 65000,
+        badge: "Klasik",
+        pages: 280,
+        year: "2016",
+        cover: "Novel.jpg",
+        desc:"Seperti Hujan yang Jatuh ke Bumi adalah kisah drama romantis karya Boy Candra (terbit sebagai novel pada 2016 dan diadaptasi menjadi film pada 2020) tentang cinta segitiga antara Kevin, Nara, dan Juned.",
+      }
+    ];
+
+    const categories = ["Semua", "Sejarah Aceh", "Fiksi & Sastra", "Pengembangan Diri", "Agama & Budaya"];
+    let selectedCategory = "Semua";
+    let cart = [];
+
+    const formatRp = (num) => "Rp " + num.toLocaleString("id-ID");
+
+    function getFallbackCover(title) {
+      return `https://placehold.co/400x560/064e3b/fef3c7?text=${encodeURIComponent(title.slice(0, 24))}`;
+    }
+
+    function renderCategories() {
+      const container = document.getElementById("category-buttons");
+      container.innerHTML = categories.map(cat => {
+        const isActive = selectedCategory === cat;
+        const activeClass = isActive 
+          ? "bg-aceh-dark text-white border-aceh-dark shadow-sm" 
+          : "bg-white text-slate-700 border-slate-300 hover:border-aceh-primary hover:text-aceh-primary";
+        const icon = cat === "Sejarah Aceh" ? '<i class="fa-solid fa-landmark mr-1.5 text-amber-500"></i>' : '';
+        return `
+          <button onclick="filterCategory('${cat}')" class="px-4 py-2 rounded-full text-sm font-medium border transition ${activeClass}">
+            ${icon}${cat}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function filterCategory(cat) {
+      selectedCategory = cat;
+      renderCategories();
+      renderBooks();
+    }
+
+    function renderBooks() {
+      const keyword = document.getElementById("search-input").value.toLowerCase();
+      const grid = document.getElementById("book-grid");
+
+      const filtered = books.filter(book => {
+        const matchCat = selectedCategory === "Semua" || book.category === selectedCategory;
+        const matchKey = book.title.toLowerCase().includes(keyword) || book.author.toLowerCase().includes(keyword);
+        return matchCat && matchKey;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-purple-80 rounded-2xl border border-purple-700">
+            <i class="fa-solid fa-book-open-reader text-4xl text-purple-300 mb-3"></i>
+            <p class="text-slate-600 font-medium">Pujaan hati tidak disini :( </p>
+            <button onclick="filterCategory('Semua'); document.getElementById('search-input').value=''; renderBooks();" class="mt-3 text-sm text-aceh-primary font-semibold hover:underline">Move on ke yang lain aja</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(book => `
+        <div class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
+          <!-- Cover Buku Bergambar -->
+          <div onclick="openBookModal(${book.id})" class="relative h-64 bg-slate-100 overflow-hidden cursor-pointer">
+            <img 
+              src="${book.cover}" 
+              alt="${book.title}" 
+              onerror="this.onerror=null; this.src='${getFallbackCover(book.title)}';"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            >
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+            
+            <div class="absolute top-3 left-3 right-3 flex justify-between items-start gap-2">
+              <span class="text-[11px] font-semibold bg-black/55 text-white backdrop-blur-xs px-2.5 py-1 rounded-full">
+                ${book.category}
+              </span>
+              <span class="text-[11px] font-bold bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full shadow-xs">
+                ${book.badge}
+              </span>
+            </div>
+
+            <div class="absolute bottom-3 left-3 right-3 text-white">
+              <p class="font-serif text-sm font-bold line-clamp-2 leading-snug drop-shadow">
+                ${book.title}
+              </p>
+            </div>
+          </div>
+
+          <!-- Detail Buku -->
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-xs text-slate-500 mb-1">${book.author}</p>
+              <h3 onclick="openBookModal(${book.id})" class="font-bold text-slate-900 text-base leading-snug line-clamp-2 mb-2 cursor-pointer hover:text-aceh-primary transition">
+                ${book.title}
+              </h3>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 mt-2">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-lg font-bold text-aceh-dark">${formatRp(book.price)}</span>
+                <span class="text-xs text-emerald-600 font-medium"><i class="fa-solid fa-check-circle"></i> Tersedia</span>
+              </div>
+              <button onclick="addToCart(${book.id})" class="w-full bg-slate-900 hover:bg-aceh-dark text-white text-sm font-semibold py-2.5 rounded-xl transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-cart-plus"></i> Tambah ke Keranjang
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Modal Detail Buku
+    function openBookModal(id) {
+      const book = books.find(b => b.id === id);
+      if (!book) return;
+
+      const coverEl = document.getElementById("modal-cover");
+      coverEl.src = book.cover;
+      coverEl.onerror = function() {
+        this.onerror = null;
+        this.src = getFallbackCover(book.title);
+      };
+
+      document.getElementById("modal-category").textContent = book.category;
+      document.getElementById("modal-title").textContent = book.title;
+      document.getElementById("modal-author").textContent = "Penulis: " + book.author;
+      document.getElementById("modal-desc").textContent = book.desc;
+      document.getElementById("modal-pages").textContent = book.pages;
+      document.getElementById("modal-year").textContent = book.year;
+      document.getElementById("modal-price").textContent = formatRp(book.price);
+
+      document.getElementById("modal-add-btn").onclick = () => {
+        addToCart(book.id);
+        closeBookModal();
+      };
+
+      const modal = document.getElementById("book-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeBookModal() {
+      const modal = document.getElementById("book-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // Fungsi Keranjang
+    function addToCart(id) {
+      const book = books.find(b => b.id === id);
+      if (!book) return;
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...book, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`"${book.title}"Keranjang doang, Bakal Dibeli ga nih`);
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById("cart-badge");
+      const itemsContainer = document.getElementById("cart-items");
+      const totalEl = document.getElementById("cart-total");
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      badge.textContent = totalQty;
+      totalEl.textContent = formatRp(totalPrice);
+
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = `
+          <div class="text-center py-16 text-slate-400">
+            <i class="fa-solid fa-basket-shopping text-5xl mb-3 opacity-40"></i>
+            <p class="font-medium text-slate-600">Hati nya kosong nih</p>
+            <p class="text-xs mt-1">Ayo liat-liat kamu suka yang mana.</p>
+          </div>
+        `;
+        return;
+      }
+
+      itemsContainer.innerHTML = cart.map(item => `
+        <div class="flex items-center justify-between gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <img 
+            src="${item.cover}" 
+            alt="${item.title}" 
+            onerror="this.onerror=null; this.src='${getFallbackCover(item.title)}';"
+            class="w-12 h-16 object-cover rounded-lg border border-slate-200 shrink-0"
+          >
+          <div class="flex-1 min-w-0">
+            <span class="text-[10px] font-semibold text-aceh-primary uppercase">${item.category}</span>
+            <h4 class="font-bold text-sm text-slate-900 truncate">${item.title}</h4>
+            <p class="text-xs text-slate-500">${formatRp(item.price)} x ${item.qty}</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 font-bold">-</button>
+            <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
+            <button onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 font-bold">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleCart() {
+      const drawer = document.getElementById("cart-drawer");
+      const overlay = document.getElementById("cart-overlay");
+      drawer.classList.toggle("translate-x-full");
+      overlay.classList.toggle("hidden");
+    }
+
+    function checkoutSimulation() {
+      if (cart.length === 0) {
+        showToast("Hati nya masih kosong nih!");
+        return;
+      }
+      const summaryEl = document.getElementById("checkout-summary");
+      const totalText = document.getElementById("checkout-total-text");
+      const total = formatRp(cart.reduce((s, i) => s + i.price * i.qty, 0));
+
+      summaryEl.innerHTML = cart.map(i => `
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-700 truncate">${i.title} <strong>(${i.qty}x)</strong></span>
+          <span class="font-semibold text-slate-900 shrink-0">${formatRp(i.price * i.qty)}</span>
+        </div>
+      `).join("");
+      totalText.textContent = total;
+
+      cart = [];
+      updateCartUI();
+      toggleCart();
+
+      const modal = document.getElementById("checkout-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById("checkout-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function submitContact(e) {
+      e.preventDefault();
+      const name = document.getElementById("contact-name").value;
+      showToast(`Terima kasih ${name}, pesan Anda terkirim!`);
+      e.target.reset();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-text").textContent = msg;
+      toast.classList.remove("translate-y-20", "opacity-0");
+      setTimeout(() => {
+        toast.classList.add("translate-y-20", "opacity-0");
+      }, 2500);
+    }
+
+    // Download Folder Proyek (.ZIP) untuk VS Code
+    async function downloadProjectFolder() {
+      try {
+        if (typeof JSZip === "undefined") {
+          showToast("Gagal memuat library ZIP, periksa koneksi internet.");
+          return;
+        }
+
+        const zip = new JSZip();
+        const folder = zip.folder("toko-buku-pustaka-serambi");
+
+        // Kloning DOM lalu bersihkan style injeksi Tailwind CDN & konten dinamis agar kode bersih di VS Code
+        const clone = document.documentElement.cloneNode(true);
+        clone.querySelectorAll("style").forEach(s => {
+          if (s.textContent.includes("--tw-")) s.remove();
+        });
+
+        const gridClone = clone.querySelector("#book-grid");
+        const catClone = clone.querySelector("#category-buttons");
+        const cartClone = clone.querySelector("#cart-items");
+        if (gridClone) gridClone.innerHTML = "";
+        if (catClone) catClone.innerHTML = "";
+        if (cartClone) cartClone.innerHTML = "";
+
+        const htmlContent = "<!DOCTYPE html>\n" + clone.outerHTML;
+        const readmeContent = [
+          "# Toko Buku Pustaka Serambi",
+          "",
+          "Folder proyek website Toko Buku & Literasi Sejarah Aceh.",
+          "",
+          "## Cara Membuka di VS Code:",
+          "1. Ekstrak file `toko-buku-pustaka-serambi.zip` ini.",
+          "2. Buka VS Code -> pilih menu File > Open Folder -> pilih folder `toko-buku-pustaka-serambi`.",
+          "3. Klik file `index.html`, lalu jalankan dengan ekstensi Live Server atau klik dua kali file `index.html` di File Explorer."
+        ].join("\n");
+
+        folder.file("index.html", htmlContent);
+        folder.file("README.md", readmeContent);
+
+        const blob = await zip.generateAsync({ type: "blob", compression: "DEFLATE" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "toko-buku-pustaka-serambi.zip";
+        link.target = "_blank";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+
+        showToast("Folder toko-buku-pustaka-serambi.zip berhasil diunduh!");
+      } catch (err) {
+        console.error(err);
+        showToast("Gagal mengunduh ZIP: " + err.message);
+      }
+    }
+
+    // Inisialisasi awal
+    window.addEventListener("DOMContentLoaded", () => {
+      renderCategories();
+      renderBooks();
+      updateCartUI();
+    });
+  </script>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body></html>
